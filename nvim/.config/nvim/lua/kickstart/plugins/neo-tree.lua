@@ -8,7 +8,7 @@ return {
     'nvim-tree/nvim-web-devicons', -- not strictly required, but recommended
     'MunifTanjim/nui.nvim',
   },
-  lazy = false,
+  event = 'VeryLazy',
   keys = {
     { '<F2>', ':Neotree reveal source=filesystem toggle=true<CR>', desc = 'NeoTree reveal', silent = true },
   },

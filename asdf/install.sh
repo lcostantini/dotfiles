@@ -1,14 +1,14 @@
 #!/usr/bin/env bash
 set -e
 
-if [ -d "$HOME/.asdf" ]; then
-  echo "✅ asdf already installed at $HOME/.asdf"
+if [ -f "$HOME/.local/bin/asdf" ]; then
+  echo "✅ asdf already installed at $HOME/.local/bin/asdf"
 else
   # Clone asdf repository
   wget https://github.com/asdf-vm/asdf/releases/download/v0.18.0/asdf-v0.18.0-linux-amd64.tar.gz
   tar -xzvf asdf-v0.18.0-linux-amd64.tar.gz -C $HOME/.local/bin
   rm asdf-v0.18.0-linux-amd64.tar.gz
-  echo "📦 asdf cloned to $HOME/.asdf"
+  echo "📦 asdf cloned to $HOME/.local/bin/asdf"
 fi
 
 echo "🎉 asdf installed and configured"
@@ -16,11 +16,18 @@ echo "🎉 asdf installed and configured"
 # Install plugins (optional)
 echo "🔌 Installing plugins..."
 $HOME/.local/bin/asdf plugin add golang
+$HOME/.local/bin/asdf plugin add nodejs # Used for NeoVim plugins
 echo "🔌 Plugins installed"
 
 # Install specific versions
-echo "⬇️ Installing Golang 1.24.1..."
-$HOME/.local/bin/asdf install golang 1.24.1
-$HOME/.local/bin/asdf global golang 1.24.1
+GO_VERSION=$($HOME/.local/bin/asdf latest golang)
+echo "⬇️ Installing Golang $GO_VERSION..."
+$HOME/.local/bin/asdf install golang $GO_VERSION
+$HOME/.local/bin/asdf set -u golang $GO_VERSION
+
+NODEJS_VERSION=$($HOME/.local/bin/asdf latest nodejs)
+echo "⬇️ Installing NodeJS $NODEJS_VERSION..."
+$HOME/.local/bin/asdf install nodejs $NODEJS_VERSION
+$HOME/.local/bin/asdf set -u nodejs $NODEJS_VERSION
 
 echo "🎉 asdf programming languages installed"

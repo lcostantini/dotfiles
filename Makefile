@@ -1,29 +1,36 @@
 .PHONY: asdf github ghostty nvim tmux zsh
 
 TOOLS := asdf github ghostty nvim tmux zsh
-SNAP_SOFTWARE := vivaldi slack spotify docker k9s
-SNAP_CONFINMENT_SOFTWARE := kubectl helm terraform google-cloud-cli
-REPOSITORY_SOFTWARE := docker-compose-plugin
+SNAP_SOFTWARE := slack spotify docker k9s
+SNAP_CONFINMENT_SOFTWARE := code kubectl helm terraform google-cloud-cli
+# REPOSITORY_SOFTWARE := docker-compose-plugin
 
 install-tools: $(TOOLS)
 	@echo "\n🎉 All tools installed successfully!"
 
-install-sw: os_setup displaylink
+install-sw:
 	@if [ "$$(id -u)" -ne 0 ]; then \
 		echo "❌ Run this action with sudo to avoid being ask the password for each snap"; \
 		echo "sudo make install-sw"; \
 		exit 1; \
 	fi
-	@echo "\n📦 Installing software: $(SOFTWARE)"
-	for pkg in $(SNAP_SOFTWARE); do \
+	@for pkg in $(SNAP_SOFTWARE); do \
+		echo "📦 Installing $$pkg"; \
 		snap install $$pkg || true; \
 	done
-	for pkg in $(SNAP_CONFINMENT_SOFTWARE); do \
+	@for pkg in $(SNAP_CONFINMENT_SOFTWARE); do \
+		echo "📦 Installing $$pkg"; \
 		snap install $$pkg --classic || true; \
 	done
-	sudo apt-get install -y $(REPOSITORY_SOFTWARE)
+	# sudo apt-get install -y $(REPOSITORY_SOFTWARE)
+	# Installing Vivaldi via 'snap' is possible but the WebApp isn't separted as another app.
+	# This is good when using Microsoft Teams as an app rather than another Vivaldi window.
+	@echo "📦 Installing vivaldi"
+	wget https://downloads.vivaldi.com/stable/vivaldi-stable_7.5.3735.66-1_amd64.deb
+	sudo dpkg -i vivaldi-stable_7.5.3735.66-1_amd64.deb
+	rm vivaldi-stable_7.5.3735.66-1_amd64.deb
 
-os_setup:
+os-setup:
 	@echo "🔄 Updating package lists..."
 	sudo apt-get update
 	@echo "\n⬆  Upgrading installed packages..."
@@ -32,11 +39,17 @@ os_setup:
 	snap refresh
 	@echo "\n📦 Installing essentials dependencies..."
 	sudo apt-get install -y \
+		gpg \
+		curl \
 		stow \
 		xclip \
 		ripgrep \
-		fd-find
+		fd-find \
+		dirmngr \
+		gawk
+
 	# Create symlink for fd-find to fd
+	mkdir -p ~/.local/bin
 	ln -s $(which fdfind) ~/.local/bin/fd
 	@echo "\n🎉 OS setup completed successfully!"
 
@@ -44,14 +57,14 @@ os_setup:
 displaylink:
 	@echo "\n📦 Installing Displaylink dependencies..."
 	sudo apt-get install -y \
-		dkms
+		dkms \
 		libdrm-dev
 	@echo "\n📦 Getting  Displaylink dependencies..."
-	wget -O https://www.synaptics.com/sites/default/files/Ubuntu/pool/stable/main/all/synaptics-repository-keyring.deb ~/Downloads
-	sudo apt install ~/Downloads/synaptics-repository-keyring.deb
+	wget https://www.synaptics.com/sites/default/files/Ubuntu/pool/stable/main/all/synaptics-repository-keyring.deb
+	sudo apt install ./synaptics-repository-keyring.deb
 	sudo apt update
-	sudo apt install displaylink-driver
-	rm ~/Downloads/synaptics-repository-keyring.deb
+	sudo apt install -y displaylink-driver
+	rm synaptics-repository-keyring.deb
 
 $(TOOLS):
 	@echo "\n🔧 Ensuring $@/install.sh is executable..."

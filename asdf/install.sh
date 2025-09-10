@@ -17,6 +17,7 @@ echo "🎉 asdf installed and configured"
 echo "🔌 Installing plugins..."
 $HOME/.local/bin/asdf plugin add golang
 $HOME/.local/bin/asdf plugin add nodejs # Used for NeoVim plugins
+$HOME/.local/bin/asdf plugin add python
 echo "🔌 Plugins installed"
 
 # Install specific versions
@@ -29,5 +30,10 @@ NODEJS_VERSION=$($HOME/.local/bin/asdf latest nodejs)
 echo "⬇️ Installing NodeJS $NODEJS_VERSION..."
 $HOME/.local/bin/asdf install nodejs $NODEJS_VERSION
 $HOME/.local/bin/asdf set -u nodejs $NODEJS_VERSION
+
+PYTHON_VERSION=$($HOME/.local/bin/asdf latest python)
+echo "⬇️ Installing Python $PYTHON_VERSION..."
+$HOME/.local/bin/asdf install python $PYTHON_VERSION
+$HOME/.local/bin/asdf set -u python $PYTHON_VERSION
 
 echo "🎉 asdf programming languages installed"

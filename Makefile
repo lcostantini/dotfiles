@@ -46,7 +46,15 @@ os-setup:
 		ripgrep \
 		fd-find \
 		dirmngr \
-		gawk
+		gawk \
+		zlib1g \
+		zlib1g-dev \
+		libssl-dev \
+		libbz2-dev \
+		libsqlite3-dev \
+		liblzma-dev \
+		tk-dev \
+		libreadline-dev
 
 	# Create symlink for fd-find to fd
 	mkdir -p ~/.local/bin

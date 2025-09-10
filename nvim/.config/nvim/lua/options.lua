@@ -56,6 +56,14 @@ vim.o.splitbelow = true
 vim.o.list = true
 vim.opt.listchars = { tab = '» ', trail = '·', nbsp = '␣' }
 
+-- Set indentation settings
+vim.opt.expandtab = true -- Use spaces instead of tabs
+vim.opt.shiftwidth = 2 -- Number of spaces for each indent
+vim.opt.softtabstop = 2 -- Number of spaces per tab when editing
+vim.opt.tabstop = 2 -- Number of spaces a tab counts for
+vim.opt.autoindent = true -- Copy indent from current line when starting a new one
+vim.opt.smartindent = true -- Automatic smart indentation
+
 -- Preview substitutions live, as you type!
 vim.o.inccommand = 'split'
 

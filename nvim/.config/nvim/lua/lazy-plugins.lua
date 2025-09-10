@@ -13,6 +13,7 @@ require('lazy').setup({
 
   -- NOTE custom plugins added to kickstart
   require 'custom.plugins.tmux-navigator',
+  require 'custom.plugins.copilot-chat',
 
   require 'kickstart.plugins.blink-cmp',
   require 'kickstart.plugins.conform',

@@ -8,7 +8,7 @@ return {
     },
     build = 'make tiktoken',
     opts = {
-      model = 'claude-sonnet-4',
+      model = 'claude-opus-4.5',
       window = {
         layout = 'vertical',
         width = 0.4, -- Fixed width in columns

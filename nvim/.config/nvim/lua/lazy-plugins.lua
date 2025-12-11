@@ -29,7 +29,6 @@ require('lazy').setup({
   require 'kickstart.plugins.which-key',
   -- NOTE: Next step on your Neovim journey: Add/Configure additional plugins
   -- require 'kickstart.plugins.autopairs',
-  -- require 'kickstart.plugins.gitsigns', -- adds gitsigns recommend keymaps
   -- require 'kickstart.plugins.indent_line',
   -- require 'kickstart.plugins.lint',
 

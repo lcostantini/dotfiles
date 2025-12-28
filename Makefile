@@ -54,7 +54,8 @@ os-setup:
 		libsqlite3-dev \
 		liblzma-dev \
 		tk-dev \
-		libreadline-dev
+		libreadline-dev \
+		libffi-dev
 
 	# Create symlink for fd-find to fd
 	mkdir -p ~/.local/bin

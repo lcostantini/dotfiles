@@ -24,5 +24,11 @@ fi
 # create symlinks with stow
 # --adopt option allows stow to adopt existing files.
 # That is used because zsh creates a default config after install
-echo "📂 Stowing nvim configuration files..."
+echo "📂 Stowing zsh configuration files..."
 stow --adopt -v -t "${HOME}" zsh
+
+# Install gnb command
+echo "🔗 Installing gnb command..."
+mkdir -p "${HOME}/.local/bin"
+ln -sf "${HOME}/.oh-my-zsh/custom/gnb" "${HOME}/.local/bin/gnb"
+echo "✅ gnb command installed to ~/.local/bin/gnb"

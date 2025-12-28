@@ -1,0 +1,55 @@
+#!/bin/bash
+
+# Define valid prefixes with descriptions
+declare -A PREFIXES
+PREFIXES["feature"]="Introduce new features"
+PREFIXES["fix"]="Bug fixes"
+PREFIXES["chore"]="Maintenance tasks (CI/CD, dependencies, cleanup)"
+PREFIXES["chore/docs"]="Documentation improvements"
+PREFIXES["refactor"]="Code changes without fixing bugs"
+PREFIXES["test"]="Adding or improving tests"
+PREFIXES["perf"]="Performance improvements"
+PREFIXES["hotfix"]="Urgent patches for production issues"
+
+# Function to print valid prefixes with descriptions
+function print_prefix_help() {
+  echo -e "\n📘 Valid Prefixes:\n"
+  for key in "${!PREFIXES[@]}"; do
+    printf "  %-12s - %s\n" "$key/" "${PREFIXES[$key]}"
+  done
+  echo ""
+}
+
+# Function to check if a prefix is valid
+function is_valid_prefix() {
+  [[ -n "${PREFIXES[$1]}" ]]
+}
+
+# Input arguments
+prefix=$1
+jira_id=$2
+shift 2
+description="$*"
+
+# Validation
+if [[ -z "$prefix" || -z "$jira_id" || -z "$description" ]]; then
+  echo "❌ Usage: gnb <prefix> <JIRA-ID> <description>"
+  echo "   Example: gnb feature GIS-1234 add ingestion endpoint"
+  print_prefix_help
+  exit 1
+fi
+
+if ! is_valid_prefix "$prefix"; then
+  echo "❌ Invalid prefix: '$prefix'"
+  print_prefix_help
+  exit 1
+fi
+
+# Slugify description: lowercase, dash-separated
+slug=$(echo "$description" | tr '[:upper:]' '[:lower:]' | sed -E 's/[^a-z0-9]+/-/g' | sed -E 's/^-|-$//g')
+
+# Build branch name
+branch_name="${prefix}/${jira_id}-${slug}"
+
+# Create and switch
+git checkout -b "$branch_name"

@@ -5,6 +5,7 @@
 # respected across all repos
 [core]
   excludesfile = ~/.gitignore_global
+  hooksPath = ~/git-hooks
 
 # Delta is a syntax-highlighting pager for git diffs
 # To install Delta, run:

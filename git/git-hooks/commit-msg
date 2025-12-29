@@ -1,0 +1,25 @@
+#!/bin/sh
+commit_msg=$(cat "$1")
+pattern="^(feat|fix|docs|style|refactor|perf|test|build|ci|chore|revert)(\(.+\))?: .+"
+
+if ! echo "$commit_msg" | grep -qE "$pattern"; then
+  echo "❌ Invalid commit message format"
+  echo ""
+  echo "Format: <type>(<scope>): <subject>"
+  echo ""
+  echo "Types:"
+  echo "  feat:     New feature"
+  echo "  fix:      Bug fix"
+  echo "  docs:     Documentation"
+  echo "  style:    Formatting, missing semicolons, etc"
+  echo "  refactor: Code restructuring"
+  echo "  perf:     Performance improvement"
+  echo "  test:     Adding tests"
+  echo "  build:    Build system changes"
+  echo "  ci:       CI configuration"
+  echo "  chore:    Maintenance tasks"
+  echo "  revert:   Revert previous commit"
+  echo ""
+  echo "Example: feat(auth): add login functionality"
+  exit 1
+fi

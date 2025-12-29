@@ -26,6 +26,14 @@ echo "⬇️ Installing Golang $GO_VERSION..."
 $HOME/.local/bin/asdf install golang $GO_VERSION
 $HOME/.local/bin/asdf set -u golang $GO_VERSION
 
+# Install golangci-lint
+echo "⬇️ Installing golangci-lint..."
+GOLANG_INSTALL_DIR=$($HOME/.local/bin/asdf where golang)
+curl -sSfL https://golangci-lint.run/install.sh | sh -s -- -b "${GOLANG_INSTALL_DIR}/go/bin" v2.7.2
+$HOME/.local/bin/asdf reshim golang
+echo "✅ golangci-lint installed"
+golangci-lint --version
+
 NODEJS_VERSION=$($HOME/.local/bin/asdf latest nodejs)
 echo "⬇️ Installing NodeJS $NODEJS_VERSION..."
 $HOME/.local/bin/asdf install nodejs $NODEJS_VERSION

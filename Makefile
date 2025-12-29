@@ -5,6 +5,8 @@ SNAP_SOFTWARE := slack spotify docker k9s
 SNAP_CONFINMENT_SOFTWARE := code kubectl helm terraform google-cloud-cli
 # REPOSITORY_SOFTWARE := docker-compose-plugin
 
+install-all: os-setup displaylink install-sw install-tools gh_clone_repos
+
 install-tools: $(TOOLS)
 	@echo "\n🎉 All tools installed successfully!"
 

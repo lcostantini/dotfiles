@@ -10,7 +10,7 @@ return {
   },
   event = 'VeryLazy',
   keys = {
-    { '<F2>', ':Neotree reveal source=filesystem toggle=true<CR>', desc = 'NeoTree reveal', silent = true },
+    { '<F9>', ':Neotree reveal source=filesystem toggle=true<CR>', desc = 'NeoTree reveal', silent = true },
   },
   opts = {
     filesystem = {

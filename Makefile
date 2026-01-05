@@ -2,10 +2,10 @@
 
 TOOLS := asdf github ghostty nvim tmux zsh
 SNAP_SOFTWARE := slack spotify docker k9s
-SNAP_CONFINMENT_SOFTWARE := code kubectl helm terraform google-cloud-cli
+SNAP_CONFINMENT_SOFTWARE := code kubectl helm terraform
 # REPOSITORY_SOFTWARE := docker-compose-plugin
 
-install-all: os-setup displaylink install-sw install-tools gh_clone_repos
+install-all: os-setup displaylink install-sw install-tools install-gcloud gh_clone_repos
 
 install-tools: $(TOOLS)
 	@echo "\n🎉 All tools installed successfully!"
@@ -32,6 +32,18 @@ install-sw:
 	sudo dpkg -i vivaldi-stable_7.5.3735.66-1_amd64.deb
 	rm vivaldi-stable_7.5.3735.66-1_amd64.deb
 
+install-gcloud:
+	# Google Cloud SDK installation
+	@echo "📦 Installing Google Cloud SDK"
+	curl https://packages.cloud.google.com/apt/doc/apt-key.gpg | sudo gpg --dearmor -o /usr/share/keyrings/cloud.google.gpg
+	echo "deb [signed-by=/usr/share/keyrings/cloud.google.gpg] https://packages.cloud.google.com/apt cloud-sdk main" | sudo tee -a /etc/apt/sources.list.d/google-cloud-sdk.list
+
+	sudo apt-get update
+	sudo apt-get install -y \
+		google-cloud-cli \
+		google-cloud-cli-gke-gcloud-auth-plugin \
+		kubectl
+
 os-setup:
 	@echo "🔄 Updating package lists..."
 	sudo apt-get update
@@ -43,6 +55,9 @@ os-setup:
 	sudo apt-get install -y \
 		gpg \
 		curl \
+		apt-transport-https \
+		ca-certificates \
+		gnupg \
 		stow \
 		xclip \
 		ripgrep \

@@ -51,4 +51,5 @@ tmuxrw() {
 # Change directory to a project folder
 c() {
   cd $PROJECTS/$1;
+  tmuxrw;
 }

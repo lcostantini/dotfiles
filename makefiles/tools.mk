@@ -1,3 +1,6 @@
+# Disable asfd and ghostty for now.
+# I want to replace "asdf" with "devcontainers".
+# I want to replace "ghostty" with "alacritty".
 # TOOLS := asdf ghostty github nvim tmux zsh gcloud terraform helm
 TOOLS := github nvim tmux zsh gcloud terraform helm
 

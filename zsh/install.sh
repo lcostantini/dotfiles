@@ -1,10 +1,16 @@
 #!/usr/bin/env bash
 set -e
 
+OS=$(. /etc/os-release && echo $ID)
+
 # Install zsh
 # https://www.zsh.org/
 if ! command -v zsh &>/dev/null; then
-  sudo apt-get install -y zsh
+	if [[ "$OS" == "ubuntu" || "$OS" == "debian" ]]; then
+		sudo apt install -y zsh
+	elif [[ "$OS" == "fedora" ]]; then
+		sudo dnf install -y zsh
+	fi
 
   echo "🔄 Changing default shell to zsh..."
   chsh -s "$(which zsh)"

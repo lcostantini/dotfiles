@@ -1,0 +1,24 @@
+services:
+  ubuntu:
+    build:
+      context: .
+      dockerfile: Dockerfile.ubuntu
+    image: dotfiles-test:ubuntu
+    container_name: dotfiles-ubuntu
+    volumes:
+      - .:/home/dotfiles
+    stdin_open: true
+    tty: true
+    working_dir: /home/dotfiles
+
+  fedora:
+    build:
+      context: .
+      dockerfile: Dockerfile.fedora
+    image: dotfiles-test:fedora
+    container_name: dotfiles-fedora
+    volumes:
+      - .:/home/dotfiles
+    stdin_open: true
+    tty: true
+    working_dir: /home/dotfiles

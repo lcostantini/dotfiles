@@ -1,0 +1,5 @@
+[shell]
+program = "tmux"
+
+[window]
+startup_mode = "Maximized"

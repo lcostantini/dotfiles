@@ -1,0 +1,63 @@
+# OS Setup - Uses OS variable to dynamically call OS-specific targets
+# Supported: Ubuntu, Debian, Fedora
+
+.PHONY: os-setup os-setup-ubuntu os-setup-debian os-setup-fedora
+
+# ============================================================================
+# DEPENDENCY DEFINITIONS - Define packages once
+# ============================================================================
+
+COMMON_PACKAGES := curl ca-certificates stow xclip ripgrep gawk fd-find git wget
+
+UBUNTU_ONLY_PACKAGES := gpg apt-transport-https gnupg dirmngr \
+	zlib1g zlib1g-dev libssl-dev libbz2-dev libsqlite3-dev \
+	liblzma-dev tk-dev libreadline-dev libffi-dev \
+	fonts-liberation libgbm1 libnspr4 libnss3 libvulkan1 xdg-utils \
+	flatpak
+
+FEDORA_ONLY_PACKAGES := gnupg2 \
+	zlib zlib-devel openssl-devel bzip2-devel sqlite-devel \
+	xz-devel tk-devel readline-devel libffi-devel \
+	mokutil dkms
+
+# ============================================================================
+# GENERIC TARGETS - Dynamically call OS-specific targets
+# ============================================================================
+
+# Generic target that delegates to os-setup-$(OS)
+os-setup: os-setup-$(OS)
+
+# Ubuntu/Debian setup
+os-setup-ubuntu os-setup-debian:
+	@echo "🐧 Setting up Ubuntu/Debian system"
+	@echo "🔄 Updating package lists..."
+	sudo apt-get update
+	@echo "\n⬆  Upgrading installed packages..."
+	sudo apt-get upgrade -y
+	@if command -v snap >/dev/null 2>&1; then \
+		echo "\n⬆  Upgrading all snap packages..."; \
+		sudo snap refresh; \
+	fi
+	@echo "\n📦 Installing essential dependencies..."
+	sudo apt-get install -y $(COMMON_PACKAGES) $(UBUNTU_ONLY_PACKAGES)
+
+	@echo "🔗 Creating symlink for fd-find to fd..."
+	@mkdir -p ~/.local/bin
+	@ln -sf $$(which fdfind) ~/.local/bin/fd
+	@echo "\n🎉 OS setup completed successfully!"
+
+# Fedora setup
+os-setup-fedora:
+	@echo "🎩 Setting up Fedora system"
+	@echo "🔄 Updating package lists..."
+	sudo dnf check-upgrade
+	@echo "\n⬆  Upgrading installed packages..."
+	sudo dnf upgrade -y
+	@echo "\n📦 Installing essential dependencies..."
+	sudo dnf install -y $(COMMON_PACKAGES) $(FEDORA_ONLY_PACKAGES)
+	@echo "\n🎉 OS setup completed successfully!"
+
+	@echo "🔗 Creating symlink for fd-find to fd..."
+	@mkdir -p ~/.local/bin
+	@ln -sf $$(which fdfind) ~/.local/bin/fd
+	@echo "\n🎉 OS setup completed successfully!"

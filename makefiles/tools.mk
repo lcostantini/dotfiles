@@ -20,6 +20,6 @@ install-podman:
 # Pattern rule for tool installation - always runs because it's .PHONY
 $(TOOLS):
 	@echo "\n🔧 Installing $@..."
-	# @chmod +x $@/install.sh
+	@chmod +x $@/install.sh
 	@echo "🚀 Running $@/install.sh..."
 	@./$@/install.sh

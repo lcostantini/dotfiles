@@ -1,0 +1,19 @@
+FROM fedora:43
+
+# Install minimal requirements to run Make
+RUN dnf -y install \
+    make \
+    sudo \
+    && dnf clean all
+
+# Create a non-root user (optional, but recommended)
+RUN useradd -m -s /bin/bash dotfiles && \
+    echo "dotfiles ALL=(ALL) NOPASSWD:ALL" >> /etc/sudoers
+
+USER dotfiles
+WORKDIR /home/dotfiles
+
+# Don't copy files - we'll mount them as a volume
+# This allows live editing from the host
+
+CMD ["/bin/bash"]

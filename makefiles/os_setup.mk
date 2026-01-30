@@ -32,32 +32,32 @@ os-setup-ubuntu os-setup-debian:
 	@echo "🐧 Setting up Ubuntu/Debian system"
 	@echo "🔄 Updating package lists..."
 	sudo apt-get update
-	@echo "\n⬆  Upgrading installed packages..."
+	@echo "⬆  Upgrading installed packages..."
 	sudo apt-get upgrade -y
 	@if command -v snap >/dev/null 2>&1; then \
-		echo "\n⬆  Upgrading all snap packages..."; \
+		echo "⬆  Upgrading all snap packages..."; \
 		sudo snap refresh; \
 	fi
-	@echo "\n📦 Installing essential dependencies..."
+	@echo "📦 Installing essential dependencies..."
 	sudo apt-get install -y $(COMMON_PACKAGES) $(UBUNTU_ONLY_PACKAGES)
 
 	@echo "🔗 Creating symlink for fd-find to fd..."
 	@mkdir -p ~/.local/bin
 	@ln -sf $$(which fdfind) ~/.local/bin/fd
-	@echo "\n🎉 OS setup completed successfully!"
+	@echo "🎉 OS setup completed successfully!"
 
 # Fedora setup
 os-setup-fedora:
 	@echo "🎩 Setting up Fedora system"
 	@echo "🔄 Updating package lists..."
 	sudo dnf check-upgrade
-	@echo "\n⬆  Upgrading installed packages..."
+	@echo "⬆  Upgrading installed packages..."
 	sudo dnf upgrade -y
-	@echo "\n📦 Installing essential dependencies..."
+	@echo "📦 Installing essential dependencies..."
 	sudo dnf install -y $(COMMON_PACKAGES) $(FEDORA_ONLY_PACKAGES)
-	@echo "\n🎉 OS setup completed successfully!"
+	@echo "🎉 OS setup completed successfully!"
 
 	@echo "🔗 Creating symlink for fd-find to fd..."
 	@mkdir -p ~/.local/bin
 	@ln -sf $$(which fdfind) ~/.local/bin/fd
-	@echo "\n🎉 OS setup completed successfully!"
+	@echo "🎉 OS setup completed successfully!"

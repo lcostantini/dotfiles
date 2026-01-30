@@ -8,7 +8,7 @@
 # ============================================================================
 
 install-sw: install-flatpak-packages install-vivaldi-$(OS)
-	@echo "\n🎉 All software installed successfully!"
+	@echo "🎉 All software installed successfully!"
 
 # ============================================================================
 # FLATPAK PACKAGES

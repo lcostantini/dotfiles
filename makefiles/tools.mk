@@ -1,13 +1,14 @@
-# Disable asfd and ghostty for now.
-# I want to replace "asdf" with "devcontainers".
-# I want to replace "ghostty" with "alacritty".
-# TOOLS := asdf ghostty github nvim tmux zsh gcloud terraform helm
-TOOLS := nvim tmux zsh gcloud terraform helm alacritty github ssh_key gpg_key
+# Disable some tools:
+# * asdf: I want to use "devcontainers"
+# * ghostty: I want to use "alacritty"
+# * gpg_key: I will sign commits using ssh key only
+# TOOLS := asdf ghostty gpg_key
+TOOLS := nvim tmux zsh gcloud terraform helm alacritty github ssh_key
 
 .PHONY: install-tools $(TOOLS)
 
 install-tools: install-podman $(TOOLS)
-	@echo "\n🎉 All tools installed successfully!"
+	@echo "🎉 All tools installed successfully!"
 
 # ============================================================================
 # SIMPLE PACKAGE INSTALLATIONS
@@ -22,7 +23,7 @@ install-podman:
 
 # Pattern rule for tool installation - always runs because it's .PHONY
 $(TOOLS):
-	@echo "\n🔧 Installing $@..."
+	@echo "🔧 Installing $@..."
 	@chmod +x $@/install.sh
 	@echo "🚀 Running $@/install.sh..."
 	@./$@/install.sh

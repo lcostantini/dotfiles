@@ -19,7 +19,7 @@ include makefiles/repo_clone.mk
 
 # Main installation target
 install-all: os-setup displaylink install-sw install-tools gh_clone_repos
-	@echo "\n✨ Complete installation finished successfully! ✨"
+	@echo "✨ Complete installation finished successfully! ✨"
 
 # Help target
 help:

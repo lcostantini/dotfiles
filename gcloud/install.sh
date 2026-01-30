@@ -32,10 +32,7 @@ EOM
     sudo dnf -y install \
         libxcrypt-compat.x86_64 \
         google-cloud-cli \
-        google-cloud-cli-gke-gcloud-auth-plugin
+        google-cloud-cli-gke-gcloud-auth-plugin \
+        kubectl
 fi
-
-echo "  Installing kubectl component..."
-gcloud components install kubectl
-
 echo "✅ Google Cloud SDK installed successfully!"

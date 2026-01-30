@@ -45,8 +45,11 @@
   gpgsign = true
 
 # When you run git tag, Git will automatically sign the tag with your GPG key
-# [tag]
-#   gpgSign = true
+[tag]
+  gpgSign = true
+
+[gpg]
+	format = ssh
 
 [init]
   defaultBranch = main
@@ -55,6 +58,6 @@
   insteadOf = https://github.com/
 
 [user]
-	signingkey = 31F5CC2889ECCA68
+	signingkey = /home/leandro/.ssh/id_ed25519_github
   email = 4202315+lcostantini@users.noreply.github.com
   name = Leandro Costantini

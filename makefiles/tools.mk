@@ -2,7 +2,7 @@
 # I want to replace "asdf" with "devcontainers".
 # I want to replace "ghostty" with "alacritty".
 # TOOLS := asdf ghostty github nvim tmux zsh gcloud terraform helm
-TOOLS := github nvim tmux zsh gcloud terraform helm alacritty
+TOOLS := nvim tmux zsh gcloud terraform helm alacritty github ssh_key
 
 .PHONY: install-tools $(TOOLS)
 

@@ -15,8 +15,7 @@ UBUNTU_ONLY_PACKAGES := gpg apt-transport-https gnupg dirmngr \
 	fonts-liberation libgbm1 libnspr4 libnss3 libvulkan1 xdg-utils \
 	flatpak
 
-FEDORA_ONLY_PACKAGES := gnupg2 \
-	zlib zlib-devel openssl-devel bzip2-devel sqlite-devel \
+FEDORA_ONLY_PACKAGES := zlib zlib-devel openssl-devel bzip2-devel sqlite-devel \
 	xz-devel tk-devel readline-devel libffi-devel \
 	mokutil dkms
 

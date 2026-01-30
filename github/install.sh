@@ -1,9 +1,7 @@
 #!/usr/bin/env bash
 set -e
 
-# === Install GitHub CLI ===
 OS=$(. /etc/os-release && echo $ID)
-
 echo "📦 Installing GitHub CLI for $OS..."
 
 if [[ "$OS" == "ubuntu" || "$OS" == "debian" ]]; then
@@ -33,45 +31,10 @@ elif [[ "$OS" == "fedora" ]]; then
 fi
 echo "✅ GitHub CLI installed successfully!"
 
-echo "⚙️  Stow git config..."
-stow -v -t "${HOME}" git
-
-# ----------------------------------------
-# GitHub Identity Setup
-# ----------------------------------------
-
-# === Generate or reuse GPG key ===
-EXISTING_KEY=$(gpg --list-secret-keys --keyid-format=long "$GITHUB_EMAIL_NO_REPLY" 2>/dev/null | awk '/^sec/ {print $2}' | cut -d'/' -f2)
-
-echo
-if [[ -z "$EXISTING_KEY" ]]; then
-  echo "------> 🔐 Generating new GPG key..."
-  echo "💡 Use all defaults when prompted"
-  echo "💡 For email use $GITHUB_EMAIL_NO_REPLY"
-  echo
-  gpg --full-generate-key
-else
-  echo "------> ✅ GPG key already exists for $GITHUB_EMAIL_NO_REPLY"
-fi
-
-# === Extract key ID again
-KEY_ID=$(gpg --list-secret-keys --keyid-format=long "$GITHUB_EMAIL_NO_REPLY" | awk '/^sec/ {print $2}' | cut -d'/' -f2)
-
-# === Configure Git
-echo
-echo "------> 🛠️ Configuring Git with GPG signing..."
-git config --global user.signingkey "$KEY_ID"
-
 echo
 echo "------> 🎯 Final GitHub setup checklist:"
-echo "2. Paste GPG key into:"
-echo "   https://github.com/settings/gpg/new"
-echo "   Copy with:"
-echo "   gpg --armor --export "$KEY_ID" | xclip -sel clip"
-echo
-echo "3. Setup Github CLI"
+echo "   Setup Github CLI"
 echo "   type the following command and follow the steps"
 echo "   gh auth login"
 echo
-echo "✅ Git is now configured to sign commits using this key."
 echo "🧪 Test Github CLI with: gh repos ls"

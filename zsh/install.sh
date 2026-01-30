@@ -8,14 +8,18 @@ OS=$(. /etc/os-release && echo $ID)
 if ! command -v zsh &>/dev/null; then
 	if [[ "$OS" == "ubuntu" || "$OS" == "debian" ]]; then
 		sudo apt install -y zsh
+    echo "✅ ZSH installed successfully!"
 	elif [[ "$OS" == "fedora" ]]; then
 		sudo dnf install -y zsh
+    echo "✅ ZSH installed successfully!"
 	fi
-
-  echo "🔄 Changing default shell to zsh..."
-  chsh -s "$(which zsh)"
 else
   echo "✅ Zsh already installed, skipping..."
+fi
+
+if [[ "$SHELL" != */zsh ]]; then
+  echo "🔄 Changing default shell to zsh..."
+  chsh -s "$(which zsh)"
 fi
 
 # Install oh-my-zsh if not already
@@ -34,7 +38,7 @@ echo "📂 Stowing zsh configuration files..."
 stow --adopt -v -t "${HOME}" zsh
 
 # Install gnb command
-echo "🔗 Installing gnb command..."
+echo "🔗 Installing custom command gnb (git new branch)..."
 mkdir -p "${HOME}/.local/bin"
 ln -sf "${HOME}/.oh-my-zsh/custom/gnb" "${HOME}/.local/bin/gnb"
 echo "✅ gnb command installed to ~/.local/bin/gnb"

@@ -15,7 +15,7 @@ require('lazy').setup({
   require 'custom.plugins.tmux-navigator',
   require 'custom.plugins.copilot-chat',
   require 'custom.plugins.copilot',
-  require 'custom.plugins.mcphub',
+  -- require 'custom.plugins.mcphub',
 
   require 'kickstart.plugins.blink-cmp',
   require 'kickstart.plugins.conform',

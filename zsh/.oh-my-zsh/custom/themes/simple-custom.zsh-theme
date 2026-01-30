@@ -10,10 +10,10 @@
 # -------------------------------
 # Language version info functions
 # -------------------------------
-function go_prompt_info() {
-  local version=$(asdf current golang | awk 'NR > 1 {print $2}')
-  echo "golang[$version]"
-}
+# function go_prompt_info() {
+#   local version=$(asdf current golang | awk 'NR > 1 {print $2}')
+#   echo "golang[$version]"
+# }
 
 # -------------------------------
 # Git status functions
@@ -54,7 +54,8 @@ function need_push() {
 # -------------------------------
 
 # Main prompt
-PROMPT='%{$fg_bold[yellow]%}$(go_prompt_info) %{$fg_bold[cyan]%}%c$(git_prompt_info)$(need_push) %{$reset_color%}'
+# PROMPT='%{$fg_bold[yellow]%}$(go_prompt_info) %{$fg_bold[cyan]%}%c$(git_prompt_info)$(need_push) %{$reset_color%}'
+PROMPT='%{$fg_bold[cyan]%}%c$(git_prompt_info)$(need_push) %{$reset_color%}'
 
 # Optional: Right side prompt (if you want)
 # RPROMPT='%{$fg[white]%}$(need_push)'

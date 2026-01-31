@@ -9,6 +9,7 @@ SHELL := /bin/bash
 
 # Detect OS
 OS := $(shell . /etc/os-release && echo $$ID)
+export OS
 
 # Include modular makefiles
 include makefiles/os_setup.mk

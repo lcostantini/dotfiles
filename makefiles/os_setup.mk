@@ -58,5 +58,5 @@ os-setup-fedora:
 
 	@echo "🔗 Creating symlink for fd-find to fd..."
 	@mkdir -p ~/.local/bin
-	@ln -sf $$(which fdfind) ~/.local/bin/fd
+	@mv fd ~/.local/bin/fd
 	@echo "🎉 OS setup completed successfully!"

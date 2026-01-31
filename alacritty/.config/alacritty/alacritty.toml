@@ -1,9 +1,10 @@
+[general]
 import = [
   # "~/.config/alacritty/themes/themes/catppuccin_frappe.toml"
   "~/.config/alacritty/themes/themes/Mariana.toml"
 ]
 
-[shell]
+[terminal.shell]
 program = "tmux"
 
 [window]

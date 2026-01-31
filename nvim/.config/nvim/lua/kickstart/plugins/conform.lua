@@ -38,6 +38,8 @@ return {
         markdown = { 'prettier' },
         json = { 'prettier' },
         yaml = { 'prettier' },
+        bash = { 'shfmt' },
+        sh = { 'shfmt' },
       },
     },
   },

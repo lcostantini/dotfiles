@@ -204,6 +204,7 @@ return {
       --  - settings (table): Override the default settings passed when initializing the server.
       --        For example, to see the options for `lua_ls`, you could go to: https://luals.github.io/wiki/settings/
       local servers = {
+        bashls = {},
         -- clangd = {},
         gopls = {
           settings = {
@@ -289,6 +290,8 @@ return {
         'prettier', -- Multi-language formatter
         'hadolint', -- Dockerfile linter
         'goimports', -- Go import formatter
+        'shfmt', -- Shell script formatter
+        'shellcheck', -- Shell script linter
       })
       require('mason-tool-installer').setup { ensure_installed = ensure_installed }
 

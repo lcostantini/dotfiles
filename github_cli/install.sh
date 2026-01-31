@@ -1,34 +1,32 @@
 #!/usr/bin/env bash
 set -e
 
-OS=$(. /etc/os-release && echo $ID)
-echo "📦 Installing GitHub CLI for $OS..."
+if ! command -v gh &>/dev/null; then
+  if [[ "$OS" == "ubuntu" || "$OS" == "debian" ]]; then
+    echo "Setting up GitHub CLI repository..."
+    sudo mkdir -p -m 755 /etc/apt/keyrings
+    out=$(mktemp)
+    wget -nv -O"$out" https://cli.github.com/packages/githubcli-archive-keyring.gpg
+    cat "$out" | sudo tee /etc/apt/keyrings/githubcli-archive-keyring.gpg >/dev/null
+    sudo chmod go+r /etc/apt/keyrings/githubcli-archive-keyring.gpg
+    sudo mkdir -p -m 755 /etc/apt/sources.list.d
+    echo "deb [arch=$(dpkg --print-architecture) signed-by=/etc/apt/keyrings/githubcli-archive-keyring.gpg] https://cli.github.com/packages stable main" | sudo tee /etc/apt/sources.list.d/github-cli.list >/dev/null
 
-if [[ "$OS" == "ubuntu" || "$OS" == "debian" ]]; then
-  echo "Setting up GitHub CLI repository..."
-  sudo mkdir -p -m 755 /etc/apt/keyrings
-  out=$(mktemp)
-  wget -nv -O$out https://cli.github.com/packages/githubcli-archive-keyring.gpg
-  cat $out | sudo tee /etc/apt/keyrings/githubcli-archive-keyring.gpg > /dev/null
-  sudo chmod go+r /etc/apt/keyrings/githubcli-archive-keyring.gpg
-  sudo mkdir -p -m 755 /etc/apt/sources.list.d
-  echo "deb [arch=$(dpkg --print-architecture) signed-by=/etc/apt/keyrings/githubcli-archive-keyring.gpg] https://cli.github.com/packages stable main" | sudo tee /etc/apt/sources.list.d/github-cli.list > /dev/null
-
-  echo "Installing gh..."
-  sudo apt-get update
-  sudo apt-get install -y gh
-elif [[ "$OS" == "fedora" ]]; then
-  echo "Installing gh cli..."
-  sudo dnf -y install dnf5-plugins
-  sudo dnf config-manager addrepo --from-repofile=https://cli.github.com/packages/rpm/gh-cli.repo
-  sudo dnf -y install gh --repo gh-cli
+    sudo apt-get update
+    sudo apt-get install -y gh
+  elif [[ "$OS" == "fedora" ]]; then
+    sudo dnf -y install dnf5-plugins
+    sudo dnf config-manager addrepo --from-repofile=https://cli.github.com/packages/rpm/gh-cli.repo
+    sudo dnf -y install gh --repo gh-cli
+  fi
+  echo "🎉 gh cli installed successfully!"
+else
+  echo "✅ gh cli already installed, skipping..."
 fi
-echo "✅ GitHub CLI installed successfully!"
 
 echo
-echo "------> 🎯 Final GitHub setup checklist:"
+echo "------> 🎯 Final GitHub CLI checklist:"
 echo "   Setup Github CLI"
-echo "   type the following command and follow the steps"
 echo "   gh auth login"
 echo
 echo "🧪 Test Github CLI with: gh repos ls"

@@ -2,10 +2,14 @@
 set -e
 
 if ! command -v ghostty &>/dev/null; then
-	echo "👻 ghostty not found, installing..."
-	snap install ghostty --classic
+  if [[ "$OS" == "ubuntu" || "$OS" == "debian" ]]; then
+    snap install ghostty --classic
+  elif [[ "$OS" == "fedora" ]]; then
+    sudo dnf install -y ghostty
+  fi
+  echo "🎉 ghostty installed successfully!"
 else
-	echo "✅ ghostty already installed, skipping..."
+  echo "✅ ghostty already installed, skipping..."
 fi
 
 echo "📂 Stowing ghostty configuration files..."

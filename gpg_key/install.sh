@@ -6,7 +6,6 @@ GITHUB_EMAIL_NO_REPLY="4202315+lcostantini@users.noreply.github.com"
 # === Generate or reuse GPG key ===
 EXISTING_KEY=$(gpg --list-secret-keys --keyid-format=long "$GITHUB_EMAIL_NO_REPLY" 2>/dev/null | awk '/^sec/ {print $2}' | cut -d'/' -f2)
 
-echo
 if [[ -z "$EXISTING_KEY" ]]; then
   echo "------> 🔐 Generating new GPG key..."
   echo "💡 Use all defaults when prompted"
@@ -29,4 +28,4 @@ echo "------> 🎯 Final GitHub GPG setup checklist:"
 echo "   Paste GPG key into:"
 echo "   https://github.com/settings/gpg/new"
 echo "   Copy with:"
-echo "   gpg --armor --export "$KEY_ID" | xclip -sel clip"
+echo "   gpg --armor --export '$KEY_ID' | xclip -sel clip"

@@ -7,13 +7,13 @@ TOOLS := nvim tmux zsh gcloud terraform helm alacritty github_cli ssh_key
 
 .PHONY: install-tools $(TOOLS)
 
-install-tools: install-podman $(TOOLS)
+install-tools: podman $(TOOLS)
 	@echo "🎉 All tools installed successfully!"
 
 # ============================================================================
 # SIMPLE PACKAGE INSTALLATIONS
 # ============================================================================
-install-podman:
+podman:
 	@echo "📦 Installing Podman..."
 	@if [[ "$(OS)" == "ubuntu" || "$(OS)" == "debian" ]]; then \
 		sudo apt-get install -y podman; \

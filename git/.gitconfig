@@ -58,6 +58,6 @@
   insteadOf = https://github.com/
 
 [user]
-	signingkey = /home/leandro/.ssh/id_ed25519_github
+	signingkey = /home/lean/.ssh/id_ed25519_github
   email = 4202315+lcostantini@users.noreply.github.com
   name = Leandro Costantini

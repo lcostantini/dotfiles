@@ -60,9 +60,3 @@ os-setup-fedora:
 	@mkdir -p ~/.local/bin
 	@mv fd ~/.local/bin/fd
 	@echo "🎉 OS setup completed successfully!"
-
-	@echo "📦 Installing Nerd fonts - Fira Code..."
-	@mkdir -p ~/.local/share/fonts/FiraCode
-	@curl -fLo /tmp/FiraCode.zip https://github.com/ryanoasis/nerd-fonts/releases/latest/download/FiraCode.zip
-	@unzip -o /tmp/FiraCode.zip -d ~/.local/share/fonts/FiraCode
-	@fc-cache -fv

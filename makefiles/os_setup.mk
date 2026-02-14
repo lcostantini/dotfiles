@@ -48,6 +48,8 @@ os-setup-ubuntu os-setup-debian:
 	@echo " Settings for gnome"
 	@gsettings set org.gnome.desktop.input-sources xkb-options "['caps:escape']"
 	@gsettings set org.gnome.desktop.interface show-battery-percentage true
+	@gsettings set org.gnome.desktop.wm.keybindings move-to-monitor-left "['<Ctrl><Shift>h']"
+	@gsettings set org.gnome.desktop.wm.keybindings move-to-monitor-right "['<Ctrl><Shift>l']"
 
 # Fedora setup
 os-setup-fedora:
@@ -68,3 +70,5 @@ os-setup-fedora:
 	@echo " Settings for gnome"
 	@gsettings set org.gnome.desktop.input-sources xkb-options "['caps:escape']"
 	@gsettings set org.gnome.desktop.interface show-battery-percentage true
+	@gsettings set org.gnome.desktop.wm.keybindings move-to-monitor-left "['<Ctrl><Shift>h']"
+	@gsettings set org.gnome.desktop.wm.keybindings move-to-monitor-right "['<Ctrl><Shift>l']"

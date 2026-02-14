@@ -6,8 +6,9 @@ alias si='sudo apt-get install'
 alias sr='sudo apt-get remove --purge'
 alias sup='sudo apt-get update'
 alias sug='sudo apt-get upgrade'
-alias uu='sudo apt-get update && sudo apt-get upgrade'
+# alias uu='sudo apt-get update && sudo apt-get upgrade'
 alias aa='sudo apt-get autoclean && sudo apt-get autoremove'
+alias uu='sudo dnf check-upgrade && sudo dnf upgrade'
 
 alias nv='nvim'
 
@@ -53,3 +54,5 @@ c() {
   cd $PROJECTS/$1;
   tmuxrw;
 }
+
+alias dotfiles='cd ~/projects/dotfiles'

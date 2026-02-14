@@ -45,6 +45,10 @@ os-setup-ubuntu os-setup-debian:
 	@ln -sf $$(which fdfind) ~/.local/bin/fd
 	@echo "🎉 OS setup completed successfully!"
 
+	@echo " Settings for gnome"
+	@gsettings set org.gnome.desktop.input-sources xkb-options "['caps:escape']"
+	@gsettings set org.gnome.desktop.interface show-battery-percentage true
+
 # Fedora setup
 os-setup-fedora:
 	@echo "🎩 Setting up Fedora system"
@@ -60,3 +64,7 @@ os-setup-fedora:
 	@mkdir -p ~/.local/bin
 	@mv fd ~/.local/bin/fd
 	@echo "🎉 OS setup completed successfully!"
+
+	@echo " Settings for gnome"
+	@gsettings set org.gnome.desktop.input-sources xkb-options "['caps:escape']"
+	@gsettings set org.gnome.desktop.interface show-battery-percentage true

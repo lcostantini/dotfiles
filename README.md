@@ -55,3 +55,25 @@ The goal of this project is to:
 - Some software requires snap or apt repositories to be available.
 - For system-level installs, use `sudo` to avoid repeated password prompts.
 - The setup is designed for Linux systems; adapt as needed for other platforms.
+
+## Troubleshooting
+
+### Integrated camera not working
+
+This is a problem between Wayland and the browser. The browser can't see the
+camera. To solve this go to `vivaldi://flags` and enable `PipeWire Camera
+support`.
+
+### Audio & Video
+
+I got some issues with the audio using Headsets, so installing `ffmpeg` from
+RPM Fusion solved the problem.
+
+### DisplayLink
+
+On Fedora 43 with `Wayland` and Nvidia GPU I successfully installed displaylink
+but it was running only one screen. The problem is that Nvidia was taking the
+second screen and not rendering. After installing Nvidia propietary drivers
+from RPM Fusion everything works fine.
+
+For future reference see [installation steps](https://github.com/Comprehensive-Wall28/Nvidia-Fedora-Guide?tab=readme-ov-file#installing-nvidia-drivers-on-fedora-atomic)

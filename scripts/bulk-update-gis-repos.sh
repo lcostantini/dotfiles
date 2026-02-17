@@ -8,7 +8,7 @@
 BRANCH_NAME="chore/add-gitstream-auto-approve-merge-labels"
 
 # Source directory (copy from)
-SOURCE_DIR="$(pwd)/gis-infrastrcture-v1/.cm/gitstream.cm"
+SOURCE_DIR="$HOME/projects/ikea/gis-infrastructure-v1/.cm/gitstream.cm"
 
 # Destination directory (copy to) - relative to repo root
 DEST_DIR=".cm/"
@@ -51,7 +51,8 @@ BLUE='\033[0;34m'
 NC='\033[0m' # No Color
 
 # Base directory (where this script is located)
-SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+# SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+PROJECTS_DIR="$HOME/projects/ikea"
 
 # Counter for statistics
 TOTAL_REPOS=0
@@ -301,7 +302,7 @@ echo -e "${BLUE}Searching for gis-* repositories...${NC}"
 echo ""
 
 # Find all gis-* directories
-for repo_dir in "$SCRIPT_DIR"/gis-*; do
+for repo_dir in "$PROJECTS_DIR"/gis-*; do
   if [ -d "$repo_dir" ]; then
     repo_name=$(basename "$repo_dir")
 

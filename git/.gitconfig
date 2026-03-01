@@ -6,6 +6,7 @@
 [core]
   excludesfile = ~/.gitignore_global
   hooksPath = ~/git-hooks
+  editor = nvim
 
 # Delta is a syntax-highlighting pager for git diffs
 # To install Delta, run:

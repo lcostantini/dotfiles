@@ -25,6 +25,9 @@ end)
 -- Enable break indent
 vim.o.breakindent = true
 
+-- Text width for automatic line breaks.
+vim.o.textwidth = 90
+
 -- Save undo history
 vim.o.undofile = true
 

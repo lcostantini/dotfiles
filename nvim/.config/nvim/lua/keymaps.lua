@@ -34,5 +34,13 @@ vim.api.nvim_create_autocmd('TextYankPost', {
   end,
 })
 
+-- Replace word under cursor with yanked text, preserving the yank register
+vim.keymap.set('n', 'tw', function()
+  local saved = vim.fn.getreg('"')
+  local saved_type = vim.fn.getregtype('"')
+  vim.cmd('normal! "_ciw' .. saved)
+  vim.fn.setreg('"', saved, saved_type)
+end, { desc = 'Replace word with yanked text' })
+
 -- The line beneath this is called `modeline`. See `:help modeline`
 -- vim: ts=2 sts=2 sw=2 et

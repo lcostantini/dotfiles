@@ -56,3 +56,4 @@ c() {
 }
 
 alias dotfiles='cd ~/projects/dotfiles'
+alias prep='cd ~/projects/interview-prep'

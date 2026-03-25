@@ -1,7 +1,6 @@
 -- [[ Basic Keymaps ]]
 -- TODO: Things to add
 -- 1. resize the panes in vim
--- 2. make one pane bigger and then back to normal
 --
 --  See `:help vim.keymap.set()`
 
@@ -56,6 +55,19 @@ vim.api.nvim_create_autocmd('BufWritePre', {
     vim.fn.winrestview(view)
   end,
 })
+
+-- Zoom current pane in/out (toggle between full screen and equal layout)
+local _zoomed = false
+vim.keymap.set('n', 'Zz', function()
+  if _zoomed then
+    vim.cmd 'wincmd ='
+    _zoomed = false
+  else
+    vim.cmd 'wincmd |'
+    vim.cmd 'wincmd _'
+    _zoomed = true
+  end
+end, { desc = 'Zoom current pane in/out' })
 
 -- The line beneath this is called `modeline`. See `:help modeline`
 -- vim: ts=2 sts=2 sw=2 et

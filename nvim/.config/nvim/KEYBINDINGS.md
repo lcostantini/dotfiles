@@ -20,7 +20,10 @@
 
 | Key                | Action                        |
 | ------------------ | ----------------------------- |
-| `<leader><leader>` | List and switch open buffers  |
+| `<Tab>`            | Next buffer                   |
+| `<S-Tab>`          | Previous buffer               |
+| `<leader>x`        | Close current buffer          |
+| `<leader><leader>` | Fuzzy search open buffers     |
 | `<leader>s.`       | Recent files                  |
 | `<F9>`             | Toggle Neo-tree file explorer |
 

@@ -57,7 +57,7 @@ vim.o.splitbelow = true
 --   See `:help lua-options`
 --   and `:help lua-options-guide`
 vim.o.list = true
-vim.opt.listchars = { tab = '» ', trail = '·', nbsp = '␣' }
+vim.opt.listchars = { tab = '  ', trail = ' ', nbsp = '␣' }
 
 -- Set indentation settings
 vim.opt.expandtab = true -- Use spaces instead of tabs

@@ -1,6 +1,6 @@
 # alias be='bundle exec'
 alias doco='docker compose'
-alias docker='sudo docker'
+alias docker='podman'
 
 alias si='sudo apt-get install'
 alias sr='sudo apt-get remove --purge'

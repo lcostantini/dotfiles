@@ -66,7 +66,11 @@ vim.opt.tabstop = 2 -- Number of spaces a tab counts for
 vim.opt.autoindent = true -- Copy indent from current line when starting a new one
 vim.opt.smartindent = true -- Automatic smart indentation
 
--- Preview substitutions live, as you type!
+-- Code folding using treesitter
+vim.opt.foldmethod = 'expr'
+vim.opt.foldexpr = 'v:lua.vim.treesitter.foldexpr()'
+vim.opt.foldenable = false  -- Open all folds when a file is opened
+vim.opt.foldlevel = 99      -- Only fold deeply nested blocks by default
 vim.o.inccommand = 'split'
 
 -- Show which line your cursor is on

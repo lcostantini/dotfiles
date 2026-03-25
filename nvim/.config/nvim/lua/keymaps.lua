@@ -1,7 +1,4 @@
 -- [[ Basic Keymaps ]]
--- TODO: Things to add
--- 1. resize the panes in vim
---
 --  See `:help vim.keymap.set()`
 
 -- Clear highlights on search when pressing <Esc> in normal mode
@@ -35,8 +32,8 @@ vim.api.nvim_create_autocmd('TextYankPost', {
 
 -- Replace word under cursor with yanked text, preserving the yank register
 vim.keymap.set('n', 'tw', function()
-  local saved = vim.fn.getreg('"')
-  local saved_type = vim.fn.getregtype('"')
+  local saved = vim.fn.getreg '"'
+  local saved_type = vim.fn.getregtype '"'
   vim.cmd('normal! "_ciw' .. saved)
   vim.fn.setreg('"', saved, saved_type)
 end, { desc = 'Replace word with yanked text' })

@@ -42,5 +42,20 @@ vim.keymap.set('n', 'tw', function()
   vim.fn.setreg('"', saved, saved_type)
 end, { desc = 'Replace word with yanked text' })
 
+-- Highlight trailing spaces with a red background
+vim.api.nvim_set_hl(0, 'TrailingSpace', { bg = '#ff4f4f' })
+vim.fn.matchadd('TrailingSpace', [[\s\+$]])
+
+-- Strip trailing whitespace before saving
+vim.api.nvim_create_autocmd('BufWritePre', {
+  desc = 'Remove trailing whitespace on save',
+  group = vim.api.nvim_create_augroup('trailing-whitespace', { clear = true }),
+  callback = function()
+    local view = vim.fn.winsaveview()
+    vim.cmd [[%s/\s\+$//e]]
+    vim.fn.winrestview(view)
+  end,
+})
+
 -- The line beneath this is called `modeline`. See `:help modeline`
 -- vim: ts=2 sts=2 sw=2 et

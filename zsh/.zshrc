@@ -39,3 +39,6 @@ export PATH="$HOME/.local/bin:$PATH"
 export PATH="${ASDF_DATA_DIR:-$HOME/.asdf}/shims:$PATH"
 
 export APPLICATION_DEFAULT_CREDENTIALS=$HOME/.config/gcloud/application_default_credentials.json
+
+# opencode
+export PATH=/home/lean/.opencode/bin:$PATH

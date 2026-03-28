@@ -25,7 +25,7 @@ end)
 vim.o.breakindent = true
 
 -- Text width for automatic line breaks.
-vim.o.textwidth = 90
+vim.o.textwidth = 80
 
 -- Save undo history
 vim.o.undofile = true
@@ -69,8 +69,8 @@ vim.opt.smartindent = true -- Automatic smart indentation
 -- Code folding using treesitter
 vim.opt.foldmethod = 'expr'
 vim.opt.foldexpr = 'v:lua.vim.treesitter.foldexpr()'
-vim.opt.foldenable = false  -- Open all folds when a file is opened
-vim.opt.foldlevel = 99      -- Only fold deeply nested blocks by default
+vim.opt.foldenable = false -- Open all folds when a file is opened
+vim.opt.foldlevel = 99 -- Only fold deeply nested blocks by default
 vim.o.inccommand = 'split'
 
 -- Show which line your cursor is on

@@ -4,6 +4,11 @@
 # CONFIGURATION VARIABLES - Edit these as needed
 # ============================================
 
+# Base directory where gis-* repositories are located
+# Defaults to the current working directory if not set
+# Example: REPOS_BASE_DIR="$HOME/projects/gis"
+REPOS_BASE_DIR="$HOME/projects/ikea"
+
 # Repositories to ignore (leave empty to process all)
 # Example: IGNORE_REPOS=("gis-demo-repo" "gis-test-repo")
 IGNORE_REPOS=()
@@ -23,9 +28,6 @@ YELLOW='\033[1;33m'
 BLUE='\033[0;34m'
 NC='\033[0m' # No Color
 
-# Base directory (where this script is located)
-SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
-
 # Counter for statistics
 TOTAL_REPOS=0
 PROCESSED_REPOS=0
@@ -41,6 +43,7 @@ echo -e "${BLUE}GIS Repository Cleanup Script${NC}"
 echo -e "${BLUE}========================================${NC}"
 echo ""
 echo -e "${BLUE}Configuration:${NC}"
+echo -e "  Repos directory: ${YELLOW}${REPOS_BASE_DIR}${NC}"
 if [ ${#IGNORE_REPOS[@]} -gt 0 ]; then
   echo -e "  Ignoring: ${YELLOW}${IGNORE_REPOS[*]}${NC}"
 fi
@@ -139,7 +142,7 @@ echo -e "${BLUE}Searching for gis-* repositories...${NC}"
 echo ""
 
 # Find all gis-* directories
-for repo_dir in "$SCRIPT_DIR"/gis-*; do
+for repo_dir in "$REPOS_BASE_DIR"/gis-*; do
   if [ -d "$repo_dir" ]; then
     repo_name=$(basename "$repo_dir")
 

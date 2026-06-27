@@ -25,6 +25,27 @@ Determine which mode to run based on the user's request:
 - **Review mode**: a `README.md` already exists and the user asks
   to "review", "audit", "check", or "improve" it.
 
+## Repository Type Detection
+
+Before writing or reviewing, classify the repository by scanning
+its file tree for code extensions. This determines whether the
+System Overview diagram is required.
+
+**Indicators to check:**
+
+- `go.mod` exists at the root → Go project
+- Any `.java` file exists anywhere in the repo → Java project
+
+**Rules:**
+
+- If either indicator is found → repo is a **code repo**.
+  The System Overview (mermaid diagram) is **mandatory**.
+- If neither indicator is found → repo is a **non-code repo**
+  (docs, GitHub Actions, templates, configs, etc.). The System
+  Overview is **optional**: include it only if a meaningful flow
+  can be derived (e.g. a multi-job Actions workflow). Skip it
+  entirely if no useful diagram is possible.
+
 ---
 
 ## Create Mode
@@ -53,6 +74,10 @@ One to three sentences immediately after the title. Answer:
 - Who/what uses it?
 
 ### 3. System Overview (Mermaid Flowchart)
+
+> Mandatory for **code repos**. Optional for non-code repos —
+> include only if a meaningful flow can be derived (e.g. a
+> multi-job Actions workflow). See Repository Type Detection.
 
 Generate a `flowchart TD` (top-down) mermaid diagram showing:
 
@@ -95,23 +120,22 @@ locally. Include code blocks for every command.
 Cover:
 
 - Installing dependencies
-- Copying and filling in environment variables
-  - The environment variables should be defined in a .env.example with a
-    command on how to copy to .env
-  - If no environemtn variables file. Flag it as a critical
-  - No environement variables in README, just mention .env.example and how to
-    use it
+- The environment variables should be defined in a .env.example
+- Do not add environement variables in the README, just mention where they are
+  with a command on how to copy to .env
+- If there is no environment variables file. Flag it as a critical
+- The .env.example is valid with the configs on names and all env vars present
 - Any database migrations or seed data steps
 - Starting the application
 
 ### 7. Running Tests
 
 Show how to run the full test suite and, if applicable, a single
-test or a specific test file. Include:
+test or a specific test file. Use the following order:
 
-- Unit tests
-- Integration tests (if applicable)
-- Any required setup (e.g., test database, generated code based on OpenAPI)
+1. Any required setup (e.g., test database, generated code based on OpenAPI)
+2. Unit tests
+3. Integration tests (if applicable)
 
 ### 8. Usage
 
@@ -125,6 +149,35 @@ Keep examples minimal and realistic.
 
 Examine integration or E2E tests if exist to use the example payloads for
 success cases so they are realistic as defined by the engineers.
+
+### 9. Troubleshooting
+
+Help developers diagnose and fix the most common problems they will
+encounter running or developing the project locally.
+
+Cover:
+
+- **How to check logs**: show the exact command(s) to tail or
+  inspect application logs, container logs, or log files. Use
+  the actual tooling present in the project (e.g. `docker compose
+logs`, a log file path, a CLI flag).
+- **Common issues**: list 3–6 concrete problems that are likely
+  to occur, each as a `###` subsection or a definition-list entry.
+  Derive them from: known failure modes in the code, required
+  services that must be running, environment variable mistakes,
+  port conflicts, or dependency version mismatches.
+- **Resolution steps**: for every issue, provide the minimal
+  steps or command(s) needed to resolve it. Use code blocks for
+  every command.
+
+Format each issue as:
+
+**Symptom** – a short description of what the developer sees.
+**Cause** – the most likely root cause.
+**Fix** – the command or action that resolves it.
+
+Keep this section focused and practical. Do not add generic
+advice. Every item must be grounded in the actual project.
 
 ---
 
@@ -216,9 +269,12 @@ Create Mode section and the shared rules below.
 - Contributors or maintainers section
 - Badges (build status, version, coverage)
 - Detailed API reference (mention where docs live instead)
-- Extensive troubleshooting guides
+- Generic or speculative troubleshooting advice not grounded in
+  the actual project (keep Troubleshooting focused and concrete)
 - CONTRIBUTING guidelines
 - Changelog
+- Standalone environment variables reference table (document variables
+  in `.env.example` instead; only mention the file in the setup steps)
 
 ## Quality Checks
 
@@ -230,6 +286,10 @@ Before finalizing, verify:
       and in the actual config files
 - [ ] If `.env.example` is not present flag it as critical. Ask to add the
       `.env.example`
-- [ ] Mermaid diagram reflects real components found in the code
+- [ ] Mermaid diagram is present for code repos (mandatory) and
+      only included in non-code repos when a meaningful flow
+      exists; diagram reflects real components found in the code
+- [ ] Troubleshooting issues and commands are derived from the
+      actual project, not generic advice
 - [ ] No line exceeds 80 characters
 - [ ] All file links are relative and correct

@@ -40,5 +40,11 @@ export PATH="${ASDF_DATA_DIR:-$HOME/.asdf}/shims:$PATH"
 
 export APPLICATION_DEFAULT_CREDENTIALS=$HOME/.config/gcloud/application_default_credentials.json
 
+# For podman config
+export DOCKER_HOST=unix://$XDG_RUNTIME_DIR/podman/podman.sock
+
+# Devcontainer
+export PATH=/home/lean/.devcontainers/bin:$PATH
+
 # opencode
 export PATH=/home/lean/.opencode/bin:$PATH

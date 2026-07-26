@@ -3,7 +3,7 @@
 # * ghostty: I want to use "alacritty"
 # * gpg_key: I will sign commits using ssh key only
 # TOOLS := asdf ghostty gpg_key
-TOOLS := nvim tmux zsh gcloud terraform helm alacritty github_cli ssh_key asdf opencode
+TOOLS := nvim tmux zsh gcloud terraform helm alacritty github_cli ssh_key asdf
 
 .PHONY: install-tools $(TOOLS)
 

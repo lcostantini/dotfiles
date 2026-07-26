@@ -1,8 +1,14 @@
 # OS Setup - Uses OS variable to dynamically call OS-specific targets
 # Supported: Ubuntu, Debian, Fedora
 
-.PHONY: os-setup os-setup-ubuntu os-setup-debian os-setup-fedora \
-	fingerprint-setup fingerprint-enroll
+.PHONY: os-setup \
+	os-setup-ubuntu \
+	os-setup-debian \
+	os-setup-fedora \
+	gnome-setup \
+	fingerprint-setup \
+	fingerprint-enroll \
+	autostart-setup
 
 # ============================================================================
 # DEPENDENCY DEFINITIONS
@@ -28,10 +34,24 @@ FEDORA_ONLY_PACKAGES := zlib zlib-devel openssl-devel bzip2-devel sqlite-devel \
 os-setup: os-setup-$(OS)
 
 # ============================================================================
+# GNOME SETUP
+# ============================================================================
+
+gnome-setup:
+	@echo "⚙️  Applying GNOME settings..."
+
+	@gsettings set org.gnome.desktop.input-sources xkb-options "['caps:escape']"
+	@gsettings set org.gnome.desktop.interface show-battery-percentage true
+	@gsettings set org.gnome.desktop.wm.keybindings move-to-monitor-left "['<Ctrl><Shift>h']"
+	@gsettings set org.gnome.desktop.wm.keybindings move-to-monitor-right "['<Ctrl><Shift>l']"
+
+	@echo "✅ GNOME settings configured."
+
+# ============================================================================
 # UBUNTU / DEBIAN
 # ============================================================================
 
-os-setup-ubuntu os-setup-debian:
+os-setup-ubuntu os-setup-debian: gnome-setup
 	@echo "🐧 Setting up Ubuntu/Debian system"
 
 	@echo "🔄 Updating package lists..."
@@ -51,17 +71,11 @@ os-setup-ubuntu os-setup-debian:
 	@echo "🔗 Creating symlink for fd-find to fd..."
 	@mkdir -p ~/.local/bin
 	@if [ ! -e ~/.local/bin/fd ]; then \
-	  ln -sf $$(which fdfind) ~/.local/bin/fd; \
-	  echo "✅ Symlink created."; \
+		ln -sf $$(which fdfind) ~/.local/bin/fd; \
+		echo "✅ Symlink created."; \
 	else \
-	  echo "ℹ  ~/.local/bin/fd already exists. Skipping."; \
+		echo "ℹ  ~/.local/bin/fd already exists. Skipping."; \
 	fi
-
-	@echo "⚙️  Applying GNOME settings..."
-	@gsettings set org.gnome.desktop.input-sources xkb-options "['caps:escape']"
-	@gsettings set org.gnome.desktop.interface show-battery-percentage true
-	@gsettings set org.gnome.desktop.wm.keybindings move-to-monitor-left "['<Ctrl><Shift>h']"
-	@gsettings set org.gnome.desktop.wm.keybindings move-to-monitor-right "['<Ctrl><Shift>l']"
 
 	@echo "🎉 OS setup completed successfully!"
 
@@ -69,7 +83,7 @@ os-setup-ubuntu os-setup-debian:
 # FEDORA
 # ============================================================================
 
-os-setup-fedora: gnome-setup fingerprint-setup
+os-setup-fedora: gnome-setup fingerprint-setup autostart-setup
 	@echo "🎩 Setting up Fedora system"
 
 	@echo "🔄 Updating package lists..."
@@ -81,20 +95,16 @@ os-setup-fedora: gnome-setup fingerprint-setup
 	@echo "📦 Installing essential dependencies..."
 	sudo dnf install -y $(COMMON_PACKAGES) $(FEDORA_ONLY_PACKAGES)
 
-	@echo "🔗 Creating symlink for fd-find to fd..."
+	@echo "🔗 Creating symlink for fd..."
 	@mkdir -p ~/.local/bin
-	@if [ ! -e ~/.local/bin/fd ]; then \
-	  ln -sf $$(which fdfind) ~/.local/bin/fd; \
-	  echo "✅ Symlink created."; \
+	@if command -v fd >/dev/null 2>&1; then \
+		echo "ℹ  fd is already available. Skipping."; \
+	elif command -v fdfind >/dev/null 2>&1; then \
+		ln -sf $$(which fdfind) ~/.local/bin/fd; \
+		echo "✅ Symlink created."; \
 	else \
-	  echo "ℹ  ~/.local/bin/fd already exists. Skipping."; \
+		echo "⚠️  fd was not found."; \
 	fi
-
-	@echo "⚙️  Applying GNOME settings..."
-	@gsettings set org.gnome.desktop.input-sources xkb-options "['caps:escape']"
-	@gsettings set org.gnome.desktop.interface show-battery-percentage true
-	@gsettings set org.gnome.desktop.wm.keybindings move-to-monitor-left "['<Ctrl><Shift>h']"
-	@gsettings set org.gnome.desktop.wm.keybindings move-to-monitor-right "['<Ctrl><Shift>l']"
 
 	@echo "🎉 Fedora setup completed successfully!"
 
@@ -120,8 +130,16 @@ fingerprint-setup:
 	fi
 
 	@echo "✅ Fingerprint authentication configured."
-	@echo "👉 Run 'make fingerprint-enroll' to enroll your fingerprint."
 
 fingerprint-enroll:
 	@echo "👆 Enrolling fingerprint..."
 	fprintd-enroll
+
+# ============================================================================
+# AUTOSTART
+# ============================================================================
+
+autostart-setup:
+	@echo "📂 Stowing autostart configuration files..."
+	stow -v -t "${HOME}" autostart
+	@echo "✅ Autostart configuration set."

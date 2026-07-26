@@ -42,7 +42,13 @@ os-setup-ubuntu os-setup-debian:
 
 	@echo "🔗 Creating symlink for fd-find to fd..."
 	@mkdir -p ~/.local/bin
-	@ln -sf $$(which fdfind) ~/.local/bin/fd
+	@if [ ! -e ~/.local/bin/fd ]; then \
+	  ln -sf $$(which fdfind) ~/.local/bin/fd
+		echo "✅ Symlink created."; \
+	else \
+		echo "ℹ️  ~/.local/bin/fd already exists. Skipping."; \
+	fi
+
 	@echo "🎉 OS setup completed successfully!"
 
 	@echo " Settings for gnome"
@@ -60,11 +66,16 @@ os-setup-fedora:
 	sudo dnf upgrade -y
 	@echo "📦 Installing essential dependencies..."
 	sudo dnf install -y $(COMMON_PACKAGES) $(FEDORA_ONLY_PACKAGES)
-	@echo "🎉 OS setup completed successfully!"
 
 	@echo "🔗 Creating symlink for fd-find to fd..."
 	@mkdir -p ~/.local/bin
-	@mv fd ~/.local/bin/fd
+	@if [ ! -e ~/.local/bin/fd ]; then \
+	  ln -sf $$(which fdfind) ~/.local/bin/fd
+		echo "✅ Symlink created."; \
+	else \
+		echo "ℹ️  ~/.local/bin/fd already exists. Skipping."; \
+	fi
+
 	@echo "🎉 OS setup completed successfully!"
 
 	@echo " Settings for gnome"

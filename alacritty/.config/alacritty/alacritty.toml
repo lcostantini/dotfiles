@@ -23,3 +23,10 @@ save_to_clipboard = true
 bindings = [
   { mouse = "Middle", command = "PasteSelection" }
 ]
+
+# Enable CSI-u format for shift+enter. This is to work with GSD or Pi.
+# See tmux.conf for more config/explanation
+[keyboard]
+bindings = [
+  { key = "Return", mods = "Shift", chars = "\x1b[13;2u" }
+]

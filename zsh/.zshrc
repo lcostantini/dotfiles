@@ -48,3 +48,6 @@ export PATH=/home/lean/.devcontainers/bin:$PATH
 
 # opencode
 export PATH=/home/lean/.opencode/bin:$PATH
+
+# unalias unused aliases
+unalias gsd

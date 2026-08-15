@@ -51,3 +51,24 @@ export PATH=/home/lean/.opencode/bin:$PATH
 
 # unalias unused aliases
 unalias gsd
+
+cs() {
+  cat <<EOF
+Alt+B - Move backward one word
+Alt+F - Move forward one word
+
+Ctrl+G - Cnacel search started with Ctrl+R (faster than Ctrl+C)
+Ctrl+XX -
+
+Ctrl+U - Delete the line
+Ctrl+W - Delete from cursor backward the word
+Alt+D - Delete from cursor forward the word
+
+Alt+. - inster last argument (iterate it press again)
+
+Alt+U - uppercase
+Alt+L - lowercase
+
+Ctrl+Y - Paste clipboard (like Ctrl+Shit+V)
+EOF
+}

@@ -266,6 +266,9 @@ return {
             },
           },
         },
+
+        -- Java server
+        jdtls = {},
       }
 
       -- Ensure the servers and tools above are installed
@@ -292,6 +295,7 @@ return {
         'goimports', -- Go import formatter
         'shfmt', -- Shell script formatter
         'shellcheck', -- Shell script linter
+        'jdtls', -- Java server
       })
       require('mason-tool-installer').setup { ensure_installed = ensure_installed }
 

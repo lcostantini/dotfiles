@@ -1,6 +1,6 @@
 # alias be='bundle exec'
 alias doco='docker compose'
-alias docker='podman'
+# alias docker='podman'
 
 alias si='sudo apt-get install'
 alias sr='sudo apt-get remove --purge'
@@ -26,11 +26,6 @@ alias nv='nvim'
 # GIT aliases
 alias gsf='git show --pretty="" --name-only '
 
-alias gtd='git tag vDev-$(git rev-parse --short HEAD) && git push --tags'
-alias gtt='git tag vTest-$(git rev-parse --short HEAD) && git push --tags'
-alias gts='git tag vStage-$(git rev-parse --short HEAD) && git push --tags'
-alias gtp='git tag vProd-$(git rev-parse --short HEAD) && git push --tags'
-
 # Git autosquash for HEAD~N
 gas() { git rebase -i --autosquash HEAD~"$1"; }
 
@@ -40,6 +35,8 @@ gsha() { git rev-parse --short HEAD~"$1" | xclip -selection clipboard; }
 
 # Add automatic fixup commit for value of HEAD~N
 gaf() { git add .; gitSha=$(git rev-parse HEAD~"$1"); git commit --fixup $gitSha }
+
+gsfs() { gitSha=$(git rev-parse HEAD~"$1"); git show --pretty="" --name-only $gitSha }
 
 # Function to rename the current tmux window to the basename of the current directory
 tmuxrw() {

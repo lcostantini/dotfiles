@@ -19,8 +19,8 @@ install-sw: install-flatpak-packages install-vivaldi-$(OS)
 # - vscode (code): Visual Studio Code editor
 install-flatpak-packages:
 	@echo "📦 Installing Flatpak packages..."
-	flatpak install -y flathub com.visualstudio.code
-	flatpak install -y flathub com.spotify.Client
+	# flatpak install -y flathub com.visualstudio.code
+	# flatpak install -y flathub com.spotify.Client
 	flatpak install -y flathub org.gnome.Extensions
 	# flatpak install -y flathub com.slack.Slack # this doesn't work very well. Better to install slack directly
 

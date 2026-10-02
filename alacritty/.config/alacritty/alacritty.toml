@@ -28,5 +28,7 @@ bindings = [
 # See tmux.conf for more config/explanation
 [keyboard]
 bindings = [
-  { key = "Return", mods = "Shift", chars = "\x1b[13;2u" }
+  { key = "Return", mods = "Shift", chars = "\x1b[13;2u" },
+  { key = "U", mods = "Control", chars = "\x1b[5~" },
+  { key = "D", mods = "Control", chars = "\x1b[6~" },
 ]

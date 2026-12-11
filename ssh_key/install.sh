@@ -16,14 +16,6 @@ else
   echo "✅ SSH key already exists at $SSH_KEY_GITHUB_PATH"
 fi
 
-echo "⚙️ Stow git config..."
-stow -v -t "${HOME}" git
-
-echo "🛠️ Configuring Git with SSH signing..."
-git config --global gpg.format ssh
-git config --global user.signingkey "$SSH_KEY_GITHUB_PATH"
-echo "✅ Git is now configured to sign commits using the SSH key"
-
 echo
 echo "------> 🎯 Final GitHub SSH setup checklist:"
 echo "   Paste SSH key into:"
@@ -32,5 +24,8 @@ echo "   Copy with:"
 echo "   xclip -sel clip < ${SSH_KEY_GITHUB_PATH}.pub"
 echo
 echo "   Set the same SSH key for authentication and signing key"
+echo
+echo "   If this is a new key, set it as the signing key in git/.gitconfig:"
+echo "   signingkey = \"key::$(cat "${SSH_KEY_GITHUB_PATH}.pub" | cut -d' ' -f1,2)\""
 echo
 echo "🧪 Test SSH with: ssh -T git@github.com"

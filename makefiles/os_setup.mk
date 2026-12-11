@@ -14,7 +14,7 @@
 # DEPENDENCY DEFINITIONS
 # ============================================================================
 
-COMMON_PACKAGES := curl ca-certificates stow xclip ripgrep gawk fd-find git wget
+COMMON_PACKAGES := curl ca-certificates xclip ripgrep gawk fd-find git wget
 
 UBUNTU_ONLY_PACKAGES := gpg apt-transport-https gnupg dirmngr \
 	zlib1g zlib1g-dev libssl-dev libbz2-dev libsqlite3-dev \
@@ -140,6 +140,9 @@ fingerprint-enroll:
 # ============================================================================
 
 autostart-setup:
-	@echo "📂 Stowing autostart configuration files..."
-	stow -v -t "${HOME}" autostart
+	@echo "📂 Linking autostart entries..."
+	@mkdir -p "${HOME}/.config/autostart"
+	@for f in autostart/.config/autostart/*.desktop; do \
+		ln -sfn "$(CURDIR)/$$f" "${HOME}/.config/autostart/$$(basename $$f)"; \
+	done
 	@echo "✅ Autostart configuration set."

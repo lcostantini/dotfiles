@@ -35,6 +35,3 @@ fi
 #   fc-cache -fv
 #   echo "🎉 Monaspace Nerd Font installed successfully!"
 # fi
-
-echo "📂 Stowing Alacritty configuration file..."
-stow -v -t "${HOME}" alacritty

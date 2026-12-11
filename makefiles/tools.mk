@@ -1,13 +1,10 @@
-# Disable some tools:
-# * asdf: I want to use "devcontainers"
-# * ghostty: I want to use "alacritty"
-# * gpg_key: I will sign commits using ssh key only
-# TOOLS := asdf ghostty gpg_key
-TOOLS := nvim tmux zsh gcloud terraform helm alacritty github_cli ssh_key asdf
+# Host-only tools. Everything else (languages, CLIs, shell, editor and their
+# config) is installed by devkit from ./mise.toml and the team profile.
+TOOLS := alacritty ssh_key
 
-.PHONY: install-tools $(TOOLS)
+.PHONY: install-tools devkit $(TOOLS)
 
-install-tools: podman $(TOOLS)
+install-tools: podman $(TOOLS) devkit
 	@echo "🎉 All tools installed successfully!"
 
 # ============================================================================
@@ -20,6 +17,14 @@ podman:
 	elif [[ "$(OS)" == "fedora" ]]; then \
 		sudo dnf -y install podman; \
 	fi
+
+# ============================================================================
+# DEVKIT - team tools plus this repo's mise.toml (https://github.com/lcostantini/devkit)
+# ============================================================================
+devkit:
+	@echo "🧰 Installing devkit with these dotfiles..."
+	curl -fsSL https://raw.githubusercontent.com/lcostantini/devkit/main/install.sh \
+		| DEVKIT_DOTFILES="$(CURDIR)" bash
 
 # Pattern rule for tool installation - always runs because it's .PHONY
 $(TOOLS):

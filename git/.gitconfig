@@ -59,6 +59,8 @@
   insteadOf = https://github.com/
 
 [user]
-	signingkey = /home/lean/.ssh/id_ed25519_github
+	# Public key of ~/.ssh/id_ed25519_github; git signs through the SSH
+	# agent, so it also works inside devkit containers.
+	signingkey = "key::ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIH4qIO6N3I87xX4x+sd+IfJhfHd20AhHyQsjUKeRnGZ1"
   email = 4202315+lcostantini@users.noreply.github.com
   name = Leandro Costantini

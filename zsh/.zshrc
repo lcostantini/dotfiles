@@ -19,8 +19,6 @@ export PROJECTS="$HOME/projects/ikea"
 # Custom completions
 export FPATH=$FPATH:$ZSH/custom/completions
 
-export PATH="$PATH:/opt/nvim-linux-x86_64/bin"
-
 # Set default EDITOR to NeoVim
 export EDITOR='nvim'
 
@@ -36,18 +34,20 @@ export GOPRIVATE=github.com/ingka-group-digital
 # Add local/bin to PATH
 export PATH="$HOME/.local/bin:$PATH"
 
-export PATH="${ASDF_DATA_DIR:-$HOME/.asdf}/shims:$PATH"
+# Legacy asdf install (tools now come from mise via devkit)
+[ -d "${ASDF_DATA_DIR:-$HOME/.asdf}" ] && export PATH="${ASDF_DATA_DIR:-$HOME/.asdf}/shims:$PATH"
 
 export APPLICATION_DEFAULT_CREDENTIALS=$HOME/.config/gcloud/application_default_credentials.json
 
 # For podman config
 export DOCKER_HOST=unix://$XDG_RUNTIME_DIR/podman/podman.sock
 
-# Devcontainer
-export PATH=/home/lean/.devcontainers/bin:$PATH
+# Standalone installs from before devkit
+[ -d "$HOME/.devcontainers/bin" ] && export PATH="$HOME/.devcontainers/bin:$PATH"
+[ -d "$HOME/.opencode/bin" ] && export PATH="$HOME/.opencode/bin:$PATH"
 
-# opencode
-export PATH=/home/lean/.opencode/bin:$PATH
+# Tools installed by devkit (mise). Last, so its versions win.
+command -v mise >/dev/null && eval "$(mise activate zsh)"
 
 # unalias unused aliases
 unalias gsd

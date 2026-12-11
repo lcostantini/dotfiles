@@ -1,0 +1,36 @@
+# Personal layer for devkit (https://github.com/lcostantini/devkit).
+#
+# devkit loads this file after the team profile, both on the host and inside
+# team containers. Relative paths below are relative to this repository.
+
+[tools]
+neovim = "0.12"
+tmux = "3.8"
+ripgrep = "14"
+fd = "10"
+node = "25" # nvim plugins (Mason) need node and npm
+python = "3.14"
+opencode = "2"
+
+[bootstrap.packages]
+gawk = "latest"
+gcc = "latest" # nvim-treesitter compiles parsers
+make = "latest"
+wget = "latest"
+
+[bootstrap.repos]
+"~/.oh-my-zsh" = { url = "https://github.com/ohmyzsh/ohmyzsh.git" }
+
+[bootstrap.user]
+login_shell = "zsh"
+
+[dotfiles]
+"~/.zshrc" = "zsh/.zshrc"
+"~/.oh-my-zsh/custom" = { source = "zsh/.oh-my-zsh/custom", mode = "symlink-each" }
+"~/.local/bin/gnb" = "zsh/.oh-my-zsh/custom/gnb"
+"~/.gitconfig" = "git/.gitconfig"
+"~/.tmux.conf" = "tmux/.tmux.conf"
+"~/.config/nvim" = "nvim/.config/nvim"
+"~/.config/alacritty" = "alacritty/.config/alacritty"
+"~/.config/opencode/tui.json" = "opencode/.config/opencode/tui.json"
+"~/.config/opencode/skills/create-readme" = "opencode/.config/opencode/skills/create-readme"

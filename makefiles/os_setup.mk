@@ -14,17 +14,13 @@
 # DEPENDENCY DEFINITIONS
 # ============================================================================
 
-COMMON_PACKAGES := curl ca-certificates xclip ripgrep gawk fd-find git wget
+COMMON_PACKAGES := curl ca-certificates xclip gawk git wget
 
 UBUNTU_ONLY_PACKAGES := gpg apt-transport-https gnupg dirmngr \
-	zlib1g zlib1g-dev libssl-dev libbz2-dev libsqlite3-dev \
-	liblzma-dev tk-dev libreadline-dev libffi-dev \
 	fonts-liberation libgbm1 libnspr4 libnss3 libvulkan1 xdg-utils \
 	flatpak
 
-FEDORA_ONLY_PACKAGES := zlib zlib-devel openssl-devel bzip2-devel sqlite-devel \
-	xz-devel tk-devel readline-devel libffi-devel \
-	mokutil dkms \
+FEDORA_ONLY_PACKAGES := mokutil dkms \
 	fprintd fprintd-pam
 
 # ============================================================================
@@ -68,15 +64,6 @@ os-setup-ubuntu os-setup-debian: gnome-setup
 	@echo "📦 Installing essential dependencies..."
 	sudo apt-get install -y $(COMMON_PACKAGES) $(UBUNTU_ONLY_PACKAGES)
 
-	@echo "🔗 Creating symlink for fd-find to fd..."
-	@mkdir -p ~/.local/bin
-	@if [ ! -e ~/.local/bin/fd ]; then \
-		ln -sf $$(which fdfind) ~/.local/bin/fd; \
-		echo "✅ Symlink created."; \
-	else \
-		echo "ℹ  ~/.local/bin/fd already exists. Skipping."; \
-	fi
-
 	@echo "🎉 OS setup completed successfully!"
 
 # ============================================================================
@@ -94,17 +81,6 @@ os-setup-fedora: gnome-setup fingerprint-setup autostart-setup
 
 	@echo "📦 Installing essential dependencies..."
 	sudo dnf install -y $(COMMON_PACKAGES) $(FEDORA_ONLY_PACKAGES)
-
-	@echo "🔗 Creating symlink for fd..."
-	@mkdir -p ~/.local/bin
-	@if command -v fd >/dev/null 2>&1; then \
-		echo "ℹ  fd is already available. Skipping."; \
-	elif command -v fdfind >/dev/null 2>&1; then \
-		ln -sf $$(which fdfind) ~/.local/bin/fd; \
-		echo "✅ Symlink created."; \
-	else \
-		echo "⚠️  fd was not found."; \
-	fi
 
 	@echo "🎉 Fedora setup completed successfully!"
 
